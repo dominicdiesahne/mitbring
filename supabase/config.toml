@@ -1,0 +1,9 @@
+# Ausschnitt für die Supabase CLI (supabase link / functions deploy)
+[functions.deadline-cron]
+verify_jwt = false
+
+[functions.notify]
+verify_jwt = true
+
+[functions.delete-account]
+verify_jwt = true
