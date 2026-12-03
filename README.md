@@ -43,7 +43,7 @@ npm run build   # type check + production build into dist/
 ### Still to do by hand in the Supabase dashboard
 
 1. **Authentication → URL Configuration**: Site URL `https://dominicdiesahne.github.io/mitbring/`, add the same as a Redirect URL (plus `http://localhost:5173/mitbring/` for local dev).
-2. **Authentication → Emails → Magic Link** template: add `{{ .Token }}` so the mail contains the 6-digit code (the link alone also works, in the same browser).
+2. **Authentication → Emails → Magic Link** template: add `{{ .Token }}` so the mail contains the code (6–8 digits) (the link alone also works, in the same browser).
 3. **Authentication → SMTP**: the built-in mail only reaches members of your Supabase team and a few mails per hour. Before inviting the test WGs, connect a mail provider (e.g. Resend or Brevo, both have free tiers).
 
 ## Deviations from the Bauplan

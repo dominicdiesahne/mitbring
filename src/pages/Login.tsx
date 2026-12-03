@@ -42,12 +42,12 @@ export function Login() {
           </form>
         ) : (
           <form onSubmit={verify} className="space-y-4">
-            <p className="text-sm text-stone-600">Wir haben dir eine E-Mail an <strong>{email}</strong> geschickt. Gib den 6-stelligen Code ein oder tippe auf den Link in der Mail (im selben Browser).</p>
+            <p className="text-sm text-stone-600">Wir haben dir eine E-Mail an <strong>{email}</strong> geschickt. Gib den Code aus der Mail ein oder tippe auf den Link in der Mail (im selben Browser).</p>
             <Field label="Code" hint={demo ? `Demo-Modus: der Code ist ${DEMO_CODE}` : undefined}>
-              <Input inputMode="numeric" autoComplete="one-time-code" pattern="[0-9]{6}" maxLength={6} required autoFocus
-                value={code} onChange={(e) => setCode(e.target.value.replace(/\D/g, ''))} className="text-center text-2xl tracking-[0.4em]" />
+              <Input inputMode="numeric" autoComplete="one-time-code" pattern="[0-9]{6,8}" maxLength={8} required autoFocus
+                value={code} onChange={(e) => setCode(e.target.value.replace(/\D/g, ''))} className="text-center text-2xl tracking-[0.3em]" />
             </Field>
-            <Button className="w-full" busy={busy} disabled={code.length !== 6}>Anmelden</Button>
+            <Button className="w-full" busy={busy} disabled={code.length < 6}>Anmelden</Button>
             <button type="button" className="w-full text-sm text-stone-500" onClick={() => { setStep('email'); setCode('') }}>Andere E-Mail</button>
           </form>
         )}
